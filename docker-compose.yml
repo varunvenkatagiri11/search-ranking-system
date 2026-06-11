@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: search_postgres
+    environment:
+      POSTGRES_DB: searchdb
+      POSTGRES_USER: searchuser
+      POSTGRES_PASSWORD: searchpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0
+    container_name: search_opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - osdata:/usr/share/opensearch/data
+
+  backend:
+    build: ./backend
+    container_name: search_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - postgres
+      - opensearch
+    environment:
+      DATABASE_URL: postgresql://searchuser:searchpass@postgres:5432/searchdb
+      OPENSEARCH_HOST: opensearch
+      OPENSEARCH_PORT: 9200
+
+volumes:
+  pgdata:
+  osdata:
