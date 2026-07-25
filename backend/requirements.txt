@@ -8,15 +8,18 @@ Events==0.5
 fastapi==0.136.3
 grpcio==1.80.0
 h11==0.16.0
+httptools==0.8.0
 idna==3.17
 opensearch-protobufs==1.2.0
 opensearch-py==3.2.0
 protobuf==7.35.0
 psycopg2-binary==2.9.12
 pydantic==2.13.4
+pydantic-settings==2.14.2
 pydantic_core==2.46.4
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.2
+PyYAML==6.0.3
 requests==2.34.2
 six==1.17.0
 SQLAlchemy==2.0.50
@@ -25,3 +28,6 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 urllib3==2.7.0
 uvicorn==0.48.0
+uvloop==0.22.1
+watchfiles==1.2.0
+websockets==16.1.1
