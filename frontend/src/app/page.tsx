@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-8 px-6 py-12">
       <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-        Search Ranking System
+        DSA Search
       </h1>
 
       <SearchBar onSearch={handleSearch} />

@@ -1,8 +1,8 @@
-# Search Ranking System
+# DSA Search
 
-A learning-to-rank search engine: FastAPI + PostgreSQL + OpenSearch on the
-backend, Next.js on the frontend, with a LightGBM LambdaMART reranker layered
-on top of BM25.
+A learning-to-rank search engine over data structures & algorithms content:
+FastAPI + PostgreSQL + OpenSearch on the backend, Next.js on the frontend,
+with a LightGBM LambdaMART reranker layered on top of BM25.
 
 ## Architecture
 

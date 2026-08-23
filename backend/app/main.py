@@ -8,7 +8,7 @@ from app.models import click_log, document, relevance_label  # noqa: F401 — im
 from app.routes import clicks, documents, labels
 from app.services import search_service
 
-app = FastAPI(title="Search Ranking System")
+app = FastAPI(title="DSA Search")
 
 # Allow the frontend (localhost:3000) to call this API during local dev.
 # Locked down to actual origins in production.
@@ -47,4 +47,4 @@ def on_startup():
 
 @app.get("/")
 def health_check():
-    return {"status": "ok", "message": "Search Ranking System is running"}
+    return {"status": "ok", "message": "DSA Search is running"}
