@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.models.document import Document
 from app.schemas.document import DocumentCreate, DocumentResponse
-from app.services import search_service
+from app.services import evaluation_service, ranking_service, search_service
 
 router = APIRouter()
 
@@ -27,3 +27,26 @@ def list_documents(db: Session = Depends(get_db)):
 @router.get("/search")
 def search(q: str):
     return search_service.search_documents(q)
+
+
+@router.get("/search-rerank")
+def search_rerank(q: str):
+    candidates = search_service.search_documents(q, size=100)
+    reranked = ranking_service.rerank(q, candidates)
+    return reranked[:10]
+
+
+@router.get("/metrics")
+def metrics(q: str, db: Session = Depends(get_db)):
+    bm25_results = search_service.search_documents(q)
+    reranked_results = ranking_service.rerank(
+        q, search_service.search_documents(q, size=100)
+    )[:10]
+
+    bm25_ids = [r["document_id"] for r in bm25_results]
+    reranked_ids = [r["document_id"] for r in reranked_results]
+
+    return {
+        "bm25": evaluation_service.evaluate_query(q, bm25_ids, db),
+        "reranker": evaluation_service.evaluate_query(q, reranked_ids, db),
+    }
