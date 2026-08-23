@@ -53,7 +53,7 @@ export default function Home() {
         )}
         {results.map((result, index) => (
           <SearchResultCard
-            key={result.document_id}
+            key={`${query}-${result.document_id}`}
             result={result}
             query={query}
             rankPosition={index}
